@@ -36,7 +36,6 @@ class EntryTile extends StatelessWidget {
       confirmDismiss: (_) => onConfirmDelete(),
       child: InkWell(
         onTap: onTap,
-        minimumSize: const Size.fromHeight(AppTheme.minTapTarget + 24),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(children: [

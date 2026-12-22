@@ -1,7 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../db/local_db.dart';
-import '../models/entry.dart';
 import 'cloud_api.dart';
 
 enum SyncStatus { idle, syncing, synced, offline, error, unsigned }

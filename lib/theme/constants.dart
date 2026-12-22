@@ -19,7 +19,7 @@ class AppConstants {
 
   static String shiftDate(String date, int delta) {
     final p = date.split('-');
-    final d = DateTime(int.parse(p[0]), int.parse(p[1]), int.parse(p[2]));
+    var d = DateTime(int.parse(p[0]), int.parse(p[1]), int.parse(p[2]));
     d = d.add(Duration(days: delta));
     return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
   }

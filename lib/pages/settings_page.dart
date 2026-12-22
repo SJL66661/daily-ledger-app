@@ -6,10 +6,12 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../import/bill_import.dart';
+import '../models/entry.dart';
 import '../state/ledger_provider.dart';
 import '../sync/sync_manager.dart';
 import '../theme/app_theme.dart';
 import '../theme/constants.dart';
+import '../widgets/padded_card.dart';
 
 /// 我的 / 设置页：云端同步、登录、期初余额、本地备份导出。
 class SettingsPage extends StatefulWidget {
@@ -157,7 +159,7 @@ class _SettingsPageState extends State<SettingsPage> {
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 96),
       children: [
         // 自动记账（通知监听）卡
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +257,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         const SizedBox(height: 12),
         // 账单导入卡
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -286,7 +288,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         const SizedBox(height: 12),
         // 每日定时提醒卡
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -336,7 +338,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         const SizedBox(height: 12),
         // 同步状态卡
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -424,7 +426,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         const SizedBox(height: 12),
         // 期初余额
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -450,7 +452,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         const SizedBox(height: 12),
         // 数据导出
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -6,7 +6,6 @@ import 'package:charset_converter/charset_converter.dart';
 import 'package:file_picker/file_picker.dart';
 
 import '../models/entry.dart';
-import '../theme/app_theme.dart';
 
 /// 账单导入结果
 class BillImportResult {
@@ -167,9 +166,6 @@ class BillImporter {
 
       var merchant = cell(col['merchant']!);
       final note = cell(col['note']!);
-      final status = cell(col['status']!).isEmpty
-          ? '交易成功'
-          : cell(col['status']!).substring(0, cell(col['status']!).length > 30 ? 30 : cell(col['status']!).length);
       final txnId = cell(col['txnId']!);
       if (merchant.isEmpty) merchant = note.isEmpty ? '未知商户' : note.substring(0, note.length > 20 ? 20 : note.length);
 

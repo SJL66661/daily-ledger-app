@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../models/entry.dart';
 import '../state/ledger_provider.dart';
 import '../theme/app_theme.dart';
+import '../widgets/padded_card.dart';
 
 /// 统计页：月度收支趋势柱状图 + 分类占比 + 每日汇总列表。
 class StatsPage extends StatefulWidget {
@@ -154,7 +155,7 @@ class _StatsPageState extends State<StatsPage> {
         ]),
         const SizedBox(height: 14),
         // 柱状图
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.fromLTRB(10, 14, 10, 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,7 +222,7 @@ class _StatsPageState extends State<StatsPage> {
         ),
         const SizedBox(height: 14),
         // 支出分类占比
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,7 +272,7 @@ class _StatsPageState extends State<StatsPage> {
         ),
         const SizedBox(height: 14),
         // 每日汇总列表
-        Card(
+        PaddedCard(
           padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

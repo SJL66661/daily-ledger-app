@@ -85,8 +85,8 @@ class _HistoryPageState extends State<HistoryPage> {
     final provider = context.watch<LedgerProvider>();
     final kw = _kw.text.trim().toLowerCase();
     final list = provider.entries.where((e) {
-      if (_from.isNotEmpty && e.date < _from) return false;
-      if (_to.isNotEmpty && e.date > _to) return false;
+      if (_from.isNotEmpty && e.date.compareTo(_from) < 0) return false;
+      if (_to.isNotEmpty && e.date.compareTo(_to) > 0) return false;
       if (_type != 'all' && e.type.code != _type) return false;
       if (_category != null && e.category != _category) return false;
       if (_channel != null && e.channel != _channel) return false;

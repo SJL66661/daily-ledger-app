@@ -6,6 +6,7 @@ import 'pages/home_page.dart';
 import 'pages/settings_page.dart';
 import 'pages/stats_page.dart';
 import 'state/ledger_provider.dart';
+import 'sync/sync_manager.dart';
 import 'theme/app_theme.dart';
 import 'widgets/entry_sheet.dart';
 

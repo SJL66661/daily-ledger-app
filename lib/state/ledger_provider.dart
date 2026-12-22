@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -229,25 +228,24 @@ class LedgerProvider extends ChangeNotifier {
         acc.expense += e.cents;
       }
     }
-    dailySummaries = daily.keys.toList()
-      ..sort()
-      ..map((d) {
-        final a = daily[d]!;
-        return DailySummary(
-          date: d,
-          income: a.income,
-          expense: a.expense,
-          count: a.count,
-          balance: a.balance,
-        );
-      }).toList();
+    final dates = daily.keys.toList()..sort();
+    dailySummaries = dates.map((d) {
+      final a = daily[d]!;
+      return DailySummary(
+        date: d,
+        income: a.income,
+        expense: a.expense,
+        count: a.count,
+        balance: a.balance,
+      );
+    }).toList();
   }
 
   /// 截止指定日期的余额
   int balanceUntil(String date) {
     var b = _openingBalance;
     for (final s in dailySummaries) {
-      if (s.date <= date) b = s.balance;
+      if (s.date.compareTo(date) <= 0) b = s.balance;
     }
     return b;
   }
@@ -259,8 +257,8 @@ class LedgerProvider extends ChangeNotifier {
     var v = 0;
     for (final e in _entries) {
       if (e.type != type) continue;
-      if (from != null && e.date < from) continue;
-      if (to != null && e.date > to) continue;
+      if (from != null && e.date.compareTo(from) < 0) continue;
+      if (to != null && e.date.compareTo(to) > 0) continue;
       v += e.cents;
     }
     return v;
@@ -277,7 +275,7 @@ class LedgerProvider extends ChangeNotifier {
   }) async {
     final now = DateTime.now().millisecondsSinceEpoch;
     final e = Entry(
-      id: 'le-${now.toString(36)}-${DateTime.now().microsecond}',
+      id: 'le-${now.toRadixString(36)}-${DateTime.now().microsecond}',
       date: date,
       type: type,
       cents: cents,
